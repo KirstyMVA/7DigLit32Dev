@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Youth Privacy Shield Builder</title>
+    <!-- Tailwind CSS for modern fluid responsive elements -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for interactive checklist icons and tracker dashboard icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Inter Font integration -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#007BA6',
+                            teal: '#00796B',
+                            red: '#c62828',
+                            lightBg: '#f4f8fa',
+                            darkText: '#333333'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom layout adjustments and smooth transitions */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        /* Custom glowing keyframes for tracking hotspots */
+        @keyframes pulse-red {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.7); }
+            50% { transform: scale(1.15); box-shadow: 0 0 0 10px rgba(198, 40, 40, 0); }
+        }
+        .hotspot-glow {
+            animation: pulse-red 2s infinite;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .no-print { display: none !important; }
+            .print-card { 
+                border: 2px dashed #007BA6 !important; 
+                background: white !important; 
+                box-shadow: none !important;
+                width: 100% !important; 
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen py-10 px-4 md:px-8">
+
+<div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+    <!-- Brand Header -->
+    <header class="p-6 md:p-8 bg-white border-b-4 border-brand-teal">
+        <h1 class="text-3xl font-extrabold text-brand-teal tracking-tight">The Ultimate Youth Privacy Shield</h1>
+        <p class="text-brand-blue font-semibold italic mt-2 flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved"></i> 
+            Instruction: Explore passive footprint traps, then build your custom Privacy Shield Poster. (Est. Time: 30+ mins)
+        </p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-slate-100 p-2 flex border-b border-slate-200 no-print">
+        <button onclick="switchTab('game-tab')" id="btn-game-tab" class="flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all bg-white text-brand-teal shadow-sm border border-slate-200">
+            <i class="fa-solid fa-magnifying-glass-location mr-2"></i> Step 1: Spot the Trackers Game
+        </button>
+        <button onclick="switchTab('builder-tab')" id="btn-builder-tab" class="flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all text-slate-600 hover:text-brand-teal">
+            <i class="fa-solid fa-pen-ruler mr-2"></i> Step 2: Privacy Shield Poster Builder
+        </button>
+    </div>
+
+    <div class="p-6 md:p-8">
+        
+        <!-- TAB 1: SPOT THE TRACKERS GAME -->
+        <section id="game-tab" class="tab-content active no-print space-y-6">
+            <div class="bg-gradient-to-r from-teal-50 to-blue-50 border-l-4 border-brand-teal p-5 rounded-r-xl">
+                <h2 class="text-xl font-bold text-brand-teal mb-2">Passive Footprint Deep-Dive</h2>
+                <p class="text-slate-600 text-sm">
+                    Before drafting your privacy checklist, you must train your eyes to see the invisible traps. Many "free" apps use **dark patterns** and broad permissions to gather your data. 
+                </p>
+                <p class="text-slate-600 text-sm mt-2 font-semibold">
+                    Task: Click on the 4 pulsing red danger zones on the smartphone interface below to patch security holes and raise your security score!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Mobile Mockup Screen -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative w-[310px] h-[610px] bg-slate-900 rounded-[40px] shadow-2xl border-[12px] border-slate-800 overflow-hidden shrink-0">
+                        <!-- Phone Header Notch -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-800 rounded-b-xl z-30"></div>
+                        
+                        <!-- App Canvas Screen -->
+                        <div class="w-full h-full bg-slate-100 flex flex-col justify-between p-4 pt-8 text-xs relative select-none">
+                            
+                            <!-- Simulated Weather App Header -->
+                            <div class="text-center pt-2 pb-1 border-b border-slate-200">
+                                <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Install Wizard</span>
+                                <h3 class="font-bold text-slate-800 text-sm">FreeWeather Pro</h3>
+                            </div>
+
+                            <!-- Interactive Screen Elements & Hotspots -->
+                            <div class="flex-1 py-4 space-y-4 relative">
+                                
+                                <!-- Trap 1: Precise Background Location -->
+                                <div id="screen-trap-location" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm relative transition-all duration-300">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <p class="font-bold text-slate-800">1. Device Location Permission</p>
+                                            <p class="text-[10px] text-slate-500 mt-0.5" id="txt-trap-location">Required to sync forecasts in the background 24/7.</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 flex justify-end gap-1.5" id="btn-container-location">
+                                        <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded text-[10px] font-semibold">Approximate Only</button>
+                                        <button class="bg-brand-blue text-white px-2 py-1 rounded text-[10px] font-semibold relative">
+                                            Allow Precise Location
+                                            <!-- Pulsing Hotspot Button Overlay -->
+                                            <div onclick="patchTrap('location')" id="hotspot-location" class="absolute -top-1 -right-1 w-5 h-5 bg-brand-red rounded-full hotspot-glow flex items-center justify-center text-white text-[9px] cursor-pointer z-20">
+                                                <i class="fa-solid fa-bug"></i>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Trap 2: Direct Contact Harvesting -->
+                                <div id="screen-trap-contacts" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm relative transition-all duration-300">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <p class="font-bold text-slate-800">2. Social Integration</p>
+                                            <p class="text-[10px] text-slate-500 mt-0.5" id="txt-trap-contacts">Share your full contact list to find local weather friends!</p>
+                                        </div>
+                                        <!-- Hotspot Badge -->
+                                        <div onclick="patchTrap('contacts')" id="hotspot-contacts" class="w-5 h-5 bg-brand-red rounded-full hotspot-glow flex items-center justify-center text-white text-[9px] cursor-pointer z-20 shrink-0">
+                                            <i class="fa-solid fa-bug"></i>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-right">
+                                        <span class="text-[9px] bg-blue-50 text-brand-blue px-2 py-0.5 rounded-full font-bold">Scanning contacts database...</span>
+                                    </div>
+                                </div>
+
+                                <!-- Trap 3: Dark Pattern Pre-Checked Agreement -->
+                                <div id="screen-trap-agreement" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm relative transition-all duration-300">
+                                    <div class="flex items-start gap-2">
+                                        <div class="relative shrink-0 mt-0.5">
+                                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 rounded accent-brand-teal">
+                                            <!-- Hotspot on checkbox -->
+                                            <div onclick="patchTrap('agreement')" id="hotspot-agreement" class="absolute -top-1.5 -left-1.5 w-5 h-5 bg-brand-red rounded-full hotspot-glow flex items-center justify-center text-white text-[9px] cursor-pointer z-20">
+                                                <i class="fa-solid fa-bug"></i>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-slate-800 text-[11px]">3. Marketing Permissions</p>
+                                            <p class="text-[9px] text-slate-500 mt-0.5" id="txt-trap-agreement">I agree to receive personalized newsletters and allow FreeWeather partners to bundle my search trends.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Trap 4: Tracking Cookies Opt-In -->
+                                <div id="screen-trap-cookies" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm relative transition-all duration-300">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <p class="font-bold text-slate-800">4. Browser Cookie Policy</p>
+                                            <p class="text-[9px] text-slate-500 mt-0.5" id="txt-trap-cookies">We utilize third-party pixels to maximize advertising performance across external shopping sites.</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 flex justify-end gap-1.5" id="btn-container-cookies">
+                                        <button class="bg-brand-teal text-white px-2.5 py-1 rounded text-[10px] font-bold w-full relative">
+                                            Accept All Trackers
+                                            <!-- Hotspot Badge -->
+                                            <div onclick="patchTrap('cookies')" id="hotspot-cookies" class="absolute -top-1 -right-1 w-5 h-5 bg-brand-red rounded-full hotspot-glow flex items-center justify-center text-white text-[9px] cursor-pointer z-20">
+                                                <i class="fa-solid fa-bug"></i>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Screen Footer -->
+                            <div class="border-t border-slate-200 pt-2 text-center">
+                                <span class="text-[9px] font-bold text-slate-400">Privacy Score: <span id="phone-score" class="text-brand-red text-xs">0% Safe</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info and Progress panel -->
+                <div class="md:col-span-7 space-y-6">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-virus-slash text-brand-red"></i> Leak Audit Console
+                    </h3>
+
+                    <!-- Status Bars -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                                <span>Leaks Patched:</span>
+                                <span id="score-text">0 / 4 Traps Closed</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2.5">
+                                <div id="score-bar" class="bg-brand-red h-2.5 rounded-full transition-all duration-500" style="width: 5%"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div id="status-card-location" class="bg-white p-3 rounded-lg border border-slate-200 text-xs flex items-center gap-2">
+                                <i class="fa-solid fa-circle-xmark text-brand-red text-base shrink-0"></i>
+                                <div>
+                                    <p class="font-bold text-slate-700">Location Leak</p>
+                                    <p class="text-[10px] text-slate-500" id="lbl-status-location">Active Background Tracking</p>
+                                </div>
+                            </div>
+                            <div id="status-card-contacts" class="bg-white p-3 rounded-lg border border-slate-200 text-xs flex items-center gap-2">
+                                <i class="fa-solid fa-circle-xmark text-brand-red text-base shrink-0"></i>
+                                <div>
+                                    <p class="font-bold text-slate-700">Contact Grab</p>
+                                    <p class="text-[10px] text-slate-500" id="lbl-status-contacts">Broad Account Scan</p>
+                                </div>
+                            </div>
+                            <div id="status-card-agreement" class="bg-white p-3 rounded-lg border border-slate-200 text-xs flex items-center gap-2">
+                                <i class="fa-solid fa-circle-xmark text-brand-red text-base shrink-0"></i>
+                                <div>
+                                    <p class="font-bold text-slate-700">Sneaky Agreement</p>
+                                    <p class="text-[10px] text-slate-500" id="lbl-status-agreement">Pre-Checked Bundle Opt-In</p>
+                                </div>
+                            </div>
+                            <div id="status-card-cookies" class="bg-white p-3 rounded-lg border border-slate-200 text-xs flex items-center gap-2">
+                                <i class="fa-solid fa-circle-xmark text-brand-red text-base shrink-0"></i>
+                                <div>
+                                    <p class="font-bold text-slate-700">Third-Party Cookies</p>
+                                    <p class="text-[10px] text-slate-500" id="lbl-status-cookies">Cross-Site Pixel Syncing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informational response box -->
+                    <div id="scanner-feedback" class="bg-blue-50 border border-blue-200 p-5 rounded-xl text-sm">
+                        <h4 class="font-bold text-brand-blue mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-info-circle"></i> Diagnostic Report
+                        </h4>
+                        <p id="feedback-text" class="text-slate-600">
+                            Find the pulsing bugs inside the Weather App install wizard. Tap them to secure the software.
+                        </p>
+                    </div>
+
+                    <!-- Tab Unlock Button -->
+                    <div class="pt-2 text-center md:text-left">
+                        <button id="btn-tab-unlock" disabled onclick="switchTab('builder-tab')" class="inline-flex items-center gap-2 bg-slate-300 text-slate-500 font-bold py-3 px-6 rounded-xl text-sm shadow cursor-not-allowed transition-all">
+                            Unlock Step 2: Poster Builder <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: PRIVACY SHIELD POSTER BUILDER -->
+        <section id="builder-tab" class="tab-content space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- LEFT COLUMN: Input station (7 Cols) -->
+                <div class="lg:col-span-7 space-y-6 no-print">
+                    <div class="border-b border-slate-200 pb-3">
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-nib text-brand-teal"></i> Custom Shield Drafting Station
+                        </h2>
+                        <p class="text-xs text-slate-500">Draft your rules to automatically update your digital submission on the right.</p>
+                    </div>
+
+                    <!-- Step 1: Shield Guide Title -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <div>
+                            <label for="shield-title" class="block font-bold text-slate-700 text-sm">Interactive Shield Title:</label>
+                            <input type="text" id="shield-title" placeholder="e.g. My Ultimate Footprint Lock, The Teen Privacy Shield" 
+                                   class="w-full px-4 py-2.5 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand-teal transition-colors text-sm"
+                                   onkeyup="updatePoster()">
+                        </div>
+                        <div>
+                            <label for="shield-author" class="block font-bold text-slate-700 text-sm">Author / Class initials:</label>
+                            <input type="text" id="shield-author" placeholder="e.g. Student K. M." 
+                                   class="w-full px-4 py-2 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand-teal transition-colors text-sm"
+                                   onkeyup="updatePoster()">
+                        </div>
+                    </div>
+
+                    <!-- Step 2: 5 Defensive Guidelines -->
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield text-brand-teal"></i> Write Your 5 Defensive Guidelines
+                        </h3>
+
+                        <!-- Rule 1: Location Control -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">1</span>
+                                <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: Device Location</span>
+                            </div>
+                            <input type="text" id="rule1" placeholder="e.g. Turn off precise GPS setting and share approximate area only." 
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   onkeyup="updatePoster()">
+                            <textarea id="rule1-why" placeholder="Explain the WHY: (e.g., This stops data brokers tracking my daily route to school.)" 
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      onkeyup="updatePoster()"></textarea>
+                        </div>
+
+                        <!-- Rule 2: Active vs Passive Footprints -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">2</span>
+                                <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: Active Posting (Footprints)</span>
+                            </div>
+                            <input type="text" id="rule2" placeholder="e.g. Think twice before tagging photos with high school locations." 
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   onkeyup="updatePoster()">
+                            <textarea id="rule2-why" placeholder="Explain the WHY: (e.g., This keeps my active footprint tidy so stranger platforms cannot map my friends.)" 
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      onkeyup="updatePoster()"></textarea>
+                        </div>
+
+                        <!-- Rule 3: Browser Cookies -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">3</span>
+                                <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: Cookies & trackers</span>
+                            </div>
+                            <input type="text" id="rule3" placeholder="e.g. Block third-party cookies in settings or reject optional trackers." 
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   onkeyup="updatePoster()">
+                            <textarea id="rule3-why" placeholder="Explain the WHY: (e.g., This breaks targeted advertising loops so ads won't stalk me on different sites.)" 
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      onkeyup="updatePoster()"></textarea>
+                        </div>
+
+                        <!-- Rule 4: sneaky permissions -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">4</span>
+                                <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: App Permissions Audit</span>
+                            </div>
+                            <input type="text" id="rule4" placeholder="e.g. Check setting panels and turn off camera and contact access." 
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   onkeyup="updatePoster()">
+                            <textarea id="rule4-why" placeholder="Explain the WHY: (e.g., Stops basic games from selling my metadata and scraping contacts list.)" 
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      onkeyup="updatePoster()"></textarea>
+                        </div>
+
+                        <!-- Rule 5: data brokers -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">5</span>
+                                <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: Privacy Opt-Out (Brokers)</span>
+                            </div>
+                            <input type="text" id="rule5" placeholder="e.g. Opt-out of personalized ad networks in system menus." 
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   onkeyup="updatePoster()">
+                            <textarea id="rule5-why" placeholder="Explain the WHY: (e.g., This limits what data brokers can gather, making my profile less profitable to sell.)" 
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      onkeyup="updatePoster()"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Poster live preview (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="border-b border-slate-200 pb-3 no-print">
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-display text-brand-teal"></i> Live Poster Preview
+                        </h2>
+                        <p class="text-xs text-slate-500">Live preview of your checklist artifact ready for class submission.</p>
+                    </div>
+
+                    <!-- Digital Poster Box -->
+                    <div id="poster-element" class="print-card bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-4 border-brand-teal rounded-2xl p-6 shadow-md relative min-h-[550px] flex flex-col justify-between">
+                        <div>
+                            <!-- Design Header banner -->
+                            <div class="text-center border-b-2 border-brand-teal pb-4">
+                                <span class="text-[10px] uppercase font-black tracking-widest text-brand-teal bg-teal-100 px-3 py-0.5 rounded-full mb-1.5 inline-block">Youth Privacy Shield</span>
+                                <h3 id="p-header-title" class="text-lg font-extrabold text-brand-teal uppercase tracking-tight leading-tight mt-1">
+                                    Digital Privacy Checklist Guide
+                                </h3>
+                                <p id="p-header-author" class="text-[11px] text-slate-500 italic mt-0.5">Author Initials: [Pending]</p>
+                            </div>
+
+                            <!-- Interactive List representation -->
+                            <div class="mt-6 space-y-4">
+                                <!-- Rule 1 Element -->
+                                <div class="space-y-1">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">1</span>
+                                        <p id="p-rule1" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting location control...</p>
+                                    </div>
+                                    <p id="p-why1" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
+                                </div>
+
+                                <!-- Rule 2 Element -->
+                                <div class="space-y-1">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">2</span>
+                                        <p id="p-rule2" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting footprint check...</p>
+                                    </div>
+                                    <p id="p-why2" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
+                                </div>
+
+                                <!-- Rule 3 Element -->
+                                <div class="space-y-1">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">3</span>
+                                        <p id="p-rule3" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting cookie block...</p>
+                                    </div>
+                                    <p id="p-why3" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
+                                </div>
+
+                                <!-- Rule 4 Element -->
+                                <div class="space-y-1">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">4</span>
+                                        <p id="p-rule4" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting permissions block...</p>
+                                    </div>
+                                    <p id="p-why4" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
+                                </div>
+
+                                <!-- Rule 5 Element -->
+                                <div class="space-y-1">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">5</span>
+                                        <p id="p-rule5" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting ad broker opt-out...</p>
+                                    </div>
+                                    <p id="p-why5" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Poster bottom metadata watermark -->
+                        <div class="mt-8 pt-4 border-t border-teal-200/50 flex justify-between items-center text-[10px] text-brand-teal/80 font-bold">
+                            <span><i class="fa-solid fa-lock"></i> Reclaiming My Digital Footprint</span>
+                            <span>Project Submission Card</span>
+                        </div>
+                    </div>
+
+                    <!-- Actions Card and status metrics -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 no-print space-y-4">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Submission Checks:</h3>
+                        <div class="space-y-2">
+                            <div id="check-shield-title" class="flex items-center gap-2 text-xs text-slate-600">
+                                <i class="fa-solid fa-circle-xmark text-brand-red text-sm"></i>
+                                <span>Catchy checklist title and initials added</span>
+                            </div>
+                            <div id="check-shield-rules" class="flex items-center gap-2 text-xs text-slate-600">
+                                <i class="fa-solid fa-circle-xmark text-brand-red text-sm"></i>
+                                <span>All 5 defensive guidelines fully written out</span>
+                            </div>
+                            <div id="check-shield-whys" class="flex items-center gap-2 text-xs text-slate-600">
+                                <i class="fa-solid fa-circle-xmark text-brand-red text-sm"></i>
+                                <span>A 'Why' statement explaining advertisers added for every rule</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <button onclick="copyPoster()" class="flex items-center justify-center gap-2 bg-brand-blue hover:bg-sky-700 active:scale-95 transition text-white font-bold py-2.5 px-4 rounded-lg text-sm shadow">
+                                <i class="fa-regular fa-clipboard"></i> Copy Text
+                            </button>
+                            <button onclick="window.print()" class="flex items-center justify-center gap-2 bg-brand-teal hover:bg-emerald-800 active:scale-95 transition text-white font-bold py-2.5 px-4 rounded-lg text-sm shadow">
+                                <i class="fa-solid fa-print"></i> Print Poster
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- References collapse block -->
+                    <div class="no-print">
+                        <details class="group bg-slate-100 border border-slate-200 rounded-lg p-4 cursor-pointer">
+                            <summary class="font-bold text-slate-700 text-xs list-none flex justify-between items-center select-none">
+                                <span>💡 Need Inspiration? See reference examples</span>
+                                <span class="transition-transform group-open:rotate-180"><i class="fa-solid fa-caret-down"></i></span>
+                            </summary>
+                            <div class="pt-3 mt-3 border-t border-slate-200 text-xs text-slate-600 space-y-3">
+                                <div>
+                                    <p class="font-bold text-slate-800">Rule Option (App permissions):</p>
+                                    <p class="italic text-slate-500">Guideline: Block mic and camera access in background settings.</p>
+                                    <p class="text-[10px] text-brand-teal font-semibold">Why: Prevents games from listening in on surroundings or compiling telemetry to build ad models.</p>
+                                </div>
+                                <div class="border-t border-slate-200 pt-2">
+                                    <p class="font-bold text-slate-800">Rule Option (Cookies):</p>
+                                    <p class="italic text-slate-500">Guideline: Tap "Reject All Non-Essential" on website cookie banners.</p>
+                                    <p class="text-[10px] text-brand-teal font-semibold">Why: Prevents external trackers from compiling passive footprint patterns when browsing stores.</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<!-- Toast Notification System wrapper -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-2xl opacity-0 scale-95 pointer-events-none transition-all duration-300 flex items-center gap-2.5 z-50">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+    <span id="toast-message">Report copied to clipboard successfully!</span>
+</div>
+
+<script>
+    // Tracker Scenario Game Data Engine
+    const traps = {
+        location: { patched: false, points: 25, scoreLabel: "Safe Approximate Sync", iconColor: "text-emerald-500", txtNode: "Location set to approximate. Passive footprint tracking has been blocked!", containerId: "screen-trap-location", statusCardId: "status-card-location", statusLblId: "lbl-status-location" },
+        contacts: { patched: false, points: 25, scoreLabel: "Permission Denied Safely", iconColor: "text-emerald-500", txtNode: "Contact accessing refused. Private address book remains secure!", containerId: "screen-trap-contacts", statusCardId: "status-card-contacts", statusLblId: "lbl-status-contacts" },
+        agreement: { patched: false, points: 25, scoreLabel: "Opt-Out Box Checked", iconColor: "text-emerald-500", txtNode: "Marketing permission revoked! No bundled data sellouts permitted.", containerId: "screen-trap-agreement", statusCardId: "status-card-agreement", statusLblId: "lbl-status-agreement" },
+        cookies: { patched: false, points: 25, scoreLabel: "Rejected Cross-Tracking Pixels", iconColor: "text-emerald-500", txtNode: "Only functional cookies permitted. Analytics cross-tracking has been disabled.", containerId: "screen-trap-cookies", statusCardId: "status-card-cookies", statusLblId: "lbl-status-cookies" }
+    };
+
+    let patchedCount = 0;
+    let totalScore = 0;
+
+    function patchTrap(key) {
+        if (traps[key].patched) return;
+
+        // Set state to patched
+        traps[key].patched = true;
+        patchedCount++;
+        totalScore += traps[key].points;
+
+        // Hide bug indicator
+        document.getElementById(`hotspot-${key}`).classList.add('hidden');
+
+        // Update smartphone container UI
+        const container = document.getElementById(traps[key].containerId);
+        container.classList.add('bg-emerald-50', 'border-emerald-300');
+        container.classList.remove('bg-white', 'border-slate-200');
+
+        // Update text labels on smartphone
+        document.getElementById(`txt-trap-${key}`).innerText = "Security verified! Threat neutralized.";
+        document.getElementById(`txt-trap-${key}`).className = "text-[10px] text-emerald-600 mt-0.5 font-bold";
+
+        // Remove trigger actions
+        if (key === 'location') {
+            document.getElementById('btn-container-location').innerHTML = '<span class="text-[9px] bg-emerald-100 text-emerald-800 font-extrabold px-2 py-0.5 rounded-full">Secure Approximate Active</span>';
+        } else if (key === 'cookies') {
+            document.getElementById('btn-container-cookies').innerHTML = '<span class="text-[9px] bg-emerald-100 text-emerald-800 font-extrabold px-2 py-0.5 rounded-full w-full text-center">Required Session Cookies Only</span>';
+        }
+
+        // Update live status lists
+        const card = document.getElementById(traps[key].statusCardId);
+        card.classList.add('border-emerald-300', 'bg-emerald-50/50');
+        card.classList.remove('border-slate-200', 'bg-white');
+        card.querySelector('i').className = "fa-solid fa-circle-check text-emerald-500 text-base shrink-0";
+        document.getElementById(traps[key].statusLblId).innerText = traps[key].scoreLabel;
+
+        // Sync score indicator text
+        document.getElementById('phone-score').innerText = `${totalScore}% Safe`;
+        if (totalScore >= 100) {
+            document.getElementById('phone-score').className = "text-emerald-600 text-xs font-black";
+        } else if (totalScore >= 50) {
+            document.getElementById('phone-score').className = "text-amber-500 text-xs font-bold";
+        }
+
+        // Sync main score tracking panels
+        document.getElementById('score-text').innerText = `${patchedCount} / 4 Traps Closed`;
+        const bar = document.getElementById('score-bar');
+        bar.style.width = `${totalScore}%`;
+        
+        if (totalScore === 100) {
+            bar.classList.replace('bg-brand-red', 'bg-emerald-500');
+            // Complete success notification
+            document.getElementById('feedback-text').innerHTML = `<strong>Status: 100% SECURE.</strong> Brilliant work! You've spotted and patched all 4 background data collection traps. Step 2 (Poster Builder Workspace) is now unlocked.`;
+            document.getElementById('scanner-feedback').className = "bg-emerald-50 border border-emerald-200 p-5 rounded-xl text-sm";
+            document.getElementById('scanner-feedback').querySelector('h4').className = "font-bold text-emerald-600 mb-1 flex items-center gap-1.5";
+            document.getElementById('scanner-feedback').querySelector('i').className = "fa-solid fa-circle-check";
+            
+            // Enable button unlock
+            const unlockBtn = document.getElementById('btn-tab-unlock');
+            unlockBtn.disabled = false;
+            unlockBtn.classList.replace('bg-slate-300', 'bg-brand-teal');
+            unlockBtn.classList.replace('text-slate-500', 'text-white');
+            unlockBtn.classList.replace('cursor-not-allowed', 'hover:bg-emerald-800');
+            unlockBtn.classList.add('active:scale-95');
+        } else {
+            document.getElementById('feedback-text').innerText = traps[key].txtNode;
+        }
+
+        showToastMessage("Leak patched! Diagnostic score updated.");
+    }
+
+    // Dynamic interactive navigation tabs system
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(element => {
+            element.classList.remove('active');
+        });
+        document.getElementById(tabId).classList.add('active');
+
+        // Toggle nav buttons focus
+        if (tabId === 'game-tab') {
+            document.getElementById('btn-game-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all bg-white text-brand-teal shadow-sm border border-slate-200";
+            document.getElementById('btn-builder-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all text-slate-600 hover:text-brand-teal";
+        } else {
+            document.getElementById('btn-builder-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all bg-white text-brand-teal shadow-sm border border-slate-200";
+            document.getElementById('btn-game-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all text-slate-600 hover:text-brand-teal";
+        }
+    }
+
+    // Interactive poster preview logic
+    function updatePoster() {
+        const titleVal = document.getElementById('shield-title').value.trim();
+        const authorVal = document.getElementById('shield-author').value.trim();
+
+        // Title and author synchronization
+        const headerNode = document.getElementById('p-header-title');
+        if (titleVal !== "") {
+            headerNode.innerText = titleVal;
+            headerNode.classList.remove('text-slate-400');
+            updateCheckIndicator('check-shield-title', true);
+        } else {
+            headerNode.innerText = "Digital Privacy Checklist Guide";
+            updateCheckIndicator('check-shield-title', false);
+        }
+
+        const authorNode = document.getElementById('p-header-author');
+        if (authorVal !== "") {
+            authorNode.innerText = `Author Initials: ${authorVal}`;
+        } else {
+            authorNode.innerText = `Author Initials: [Pending]`;
+        }
+
+        // Read and compile the 5 checklist items
+        let rulesFilled = true;
+        let whysFilled = true;
+
+        for (let idx = 1; idx <= 5; idx++) {
+            const ruleInputVal = document.getElementById(`rule${idx}`).value.trim();
+            const whyInputVal = document.getElementById(`rule${idx}-why`).value.trim();
+
+            const rulePreviewTextNode = document.getElementById(`p-rule${idx}`);
+            const whyPreviewTextNode = document.getElementById(`p-why${idx}`);
+
+            // Live-sync Rules
+            if (ruleInputVal !== "") {
+                rulePreviewTextNode.innerText = ruleInputVal;
+                rulePreviewTextNode.classList.remove('text-slate-400', 'italic');
+                rulePreviewTextNode.classList.add('text-slate-700');
+            } else {
+                rulesFilled = false;
+                rulePreviewTextNode.innerText = `Drafting guideline ${idx}...`;
+                rulePreviewTextNode.classList.add('text-slate-400', 'italic');
+                rulePreviewTextNode.classList.remove('text-slate-700');
+            }
+
+            // Live-sync 'Why' rationalizations
+            if (whyInputVal !== "") {
+                whyPreviewTextNode.innerText = `Why: ${whyInputVal}`;
+                whyPreviewTextNode.classList.remove('text-slate-400', 'italic');
+                whyPreviewTextNode.classList.add('text-slate-500');
+            } else {
+                whysFilled = false;
+                whyPreviewTextNode.innerText = `Why: Explain how this protects data...`;
+                whyPreviewTextNode.classList.add('text-slate-400', 'italic');
+                whyPreviewTextNode.classList.remove('text-slate-500');
+            }
+        }
+
+        // Update visual checklist states
+        updateCheckIndicator('check-shield-rules', rulesFilled);
+        updateCheckIndicator('check-shield-whys', whysFilled);
+    }
+
+    function updateCheckIndicator(elementId, isTrue) {
+        const checkElement = document.getElementById(elementId);
+        const icon = checkElement.querySelector('i');
+        if (isTrue) {
+            icon.className = "fa-solid fa-circle-check text-emerald-500 text-sm";
+            checkElement.classList.remove('text-slate-600');
+            checkElement.classList.add('text-slate-800');
+        } else {
+            icon.className = "fa-solid fa-circle-xmark text-brand-red text-sm";
+            checkElement.classList.add('text-slate-600');
+            checkElement.classList.remove('text-slate-800');
+        }
+    }
+
+    // Formatted copy engine for clipboard compatibility in LMS sandboxes
+    function copyPoster() {
+        const title = document.getElementById('shield-title').value.trim() || "My Digital Privacy Shield";
+        const author = document.getElementById('shield-author').value.trim() || "Student Initials";
+        
+        let reportText = `${title.toUpperCase()}\n`;
+        reportText += `Author: ${author}\n`;
+        reportText += `==================================================\n\n`;
+
+        for (let idx = 1; idx <= 5; idx++) {
+            const ruleText = document.getElementById(`rule${idx}`).value.trim() || `[Drafting Rule ${idx}...]`;
+            const whyText = document.getElementById(`rule${idx}-why`).value.trim() || `[Drafting Why ${idx}...]`;
+            reportText += `${idx}. Rule: ${ruleText}\n`;
+            reportText += `   Why: ${whyText}\n\n`;
+        }
+
+        reportText += `Generated via the Ultimate Youth Privacy Shield Workbook App.`;
+
+        // Safe temporary elements injection mechanism to bypass iframe restrictions
+        const sandboxTextArea = document.createElement('textarea');
+        sandboxTextArea.value = reportText;
+        sandboxTextArea.style.position = 'fixed';
+        sandboxTextArea.style.top = '0';
+        sandboxTextArea.style.left = '-9999px';
+        document.body.appendChild(sandboxTextArea);
+
+        sandboxTextArea.select();
+        sandboxTextArea.setSelectionRange(0, 99999);
+
+        try {
+            document.execCommand('copy');
+            showToastMessage("Shield details copied to clipboard!");
+        } catch (err) {
+            showToastMessage("Failed to copy. Please copy the field text manually.");
+        }
+
+        document.body.removeChild(sandboxTextArea);
+    }
+
+    // Modal Alert fallback
+    function showToastMessage(text) {
+        const toast = document.getElementById('toast');
+        const message = document.getElementById('toast-message');
+        
+        message.innerText = text;
+        toast.className = toast.className.replace('opacity-0 scale-95 pointer-events-none', 'opacity-100 scale-100 pointer-events-auto');
+
+        setTimeout(() => {
+            toast.className = toast.className.replace('opacity-100 scale-100 pointer-events-auto', 'opacity-0 scale-95 pointer-events-none');
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
