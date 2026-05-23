@@ -64,9 +64,9 @@
 
 <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
     <!-- Brand Header -->
-    <header class="p-6 md:p-8 bg-white border-b-4 border-brand-teal">
-        <h1 class="text-3xl font-extrabold text-brand-teal tracking-tight">The Ultimate Youth Privacy Shield</h1>
-        <p class="text-brand-blue font-semibold italic mt-2 flex items-center gap-2">
+    <header class="p-6 md:p-8 bg-white border-b-4 border-brand-blue">
+        <h1 class="text-3xl font-extrabold text-brand-blue tracking-tight">The Ultimate Youth Privacy Shield</h1>
+        <p class="text-brand-teal font-semibold italic mt-2 flex items-center gap-2">
             <i class="fa-solid fa-shield-halved"></i> 
             Instruction: Explore passive footprint traps, then build your custom Privacy Shield Poster. (Est. Time: 30+ mins)
         </p>
@@ -74,10 +74,10 @@
 
     <!-- Navigation Tabs -->
     <div class="bg-slate-100 p-2 flex border-b border-slate-200 no-print">
-        <button onclick="switchTab('game-tab')" id="btn-game-tab" class="flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all bg-white text-brand-teal shadow-sm border border-slate-200">
+        <button onclick="switchTab('game-tab')" id="btn-game-tab" class="flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all bg-white text-brand-blue shadow-sm border border-slate-200">
             <i class="fa-solid fa-magnifying-glass-location mr-2"></i> Step 1: Spot the Trackers Game
         </button>
-        <button onclick="switchTab('builder-tab')" id="btn-builder-tab" class="flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all text-slate-600 hover:text-brand-teal">
+        <button onclick="switchTab('builder-tab')" id="btn-builder-tab" class="flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all text-slate-600 hover:text-brand-blue">
             <i class="fa-solid fa-pen-ruler mr-2"></i> Step 2: Privacy Shield Poster Builder
         </button>
     </div>
@@ -86,13 +86,13 @@
         
         <!-- TAB 1: SPOT THE TRACKERS GAME -->
         <section id="game-tab" class="tab-content active no-print space-y-6">
-            <div class="bg-gradient-to-r from-teal-50 to-blue-50 border-l-4 border-brand-teal p-5 rounded-r-xl">
-                <h2 class="text-xl font-bold text-brand-teal mb-2">Passive Footprint Deep-Dive</h2>
+            <div class="bg-gradient-to-r from-teal-50 to-blue-50 border-l-4 border-brand-blue p-5 rounded-r-xl">
+                <h2 class="text-xl font-bold text-brand-blue mb-2">Passive Footprint Deep-Dive</h2>
                 <p class="text-slate-600 text-sm">
                     Before drafting your privacy checklist, you must train your eyes to see the invisible traps. Many "free" apps use **dark patterns** and broad permissions to gather your data. 
                 </p>
-                <p class="text-slate-600 text-sm mt-2 font-semibold">
-                    Task: Click on the 4 pulsing red danger zones on the smartphone interface below to patch security holes and raise your security score!
+                <p class="text-brand-teal text-sm mt-2 font-bold">
+                    Instruction: Click on the 4 pulsing red danger zones on the smartphone interface below to patch security holes and raise your security score!
                 </p>
             </div>
 
@@ -200,7 +200,7 @@
 
                 <!-- Info and Progress panel -->
                 <div class="md:col-span-7 space-y-6">
-                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <h3 class="text-lg font-bold text-brand-blue flex items-center gap-2">
                         <i class="fa-solid fa-virus-slash text-brand-red"></i> Leak Audit Console
                     </h3>
 
@@ -275,10 +275,10 @@
                 <!-- LEFT COLUMN: Input station (7 Cols) -->
                 <div class="lg:col-span-7 space-y-6 no-print">
                     <div class="border-b border-slate-200 pb-3">
-                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-pen-nib text-brand-teal"></i> Custom Shield Drafting Station
+                        <h2 class="text-xl font-bold text-brand-blue flex items-center gap-2">
+                            <i class="fa-solid fa-pen-nib"></i> Custom Shield Drafting Station
                         </h2>
-                        <p class="text-xs text-slate-500">Draft your rules to automatically update your digital submission on the right.</p>
+                        <p class="text-xs text-brand-teal font-semibold">Instruction: Draft your rules to automatically update your digital submission on the right.</p>
                     </div>
 
                     <!-- Step 1: Shield Guide Title -->
@@ -286,90 +286,90 @@
                         <div>
                             <label for="shield-title" class="block font-bold text-slate-700 text-sm">Interactive Shield Title:</label>
                             <input type="text" id="shield-title" placeholder="e.g. My Ultimate Footprint Lock, The Teen Privacy Shield" 
-                                   class="w-full px-4 py-2.5 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand-teal transition-colors text-sm"
+                                   class="w-full px-4 py-2.5 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand-blue transition-colors text-sm"
                                    onkeyup="updatePoster()">
                         </div>
                         <div>
                             <label for="shield-author" class="block font-bold text-slate-700 text-sm">Author / Class initials:</label>
                             <input type="text" id="shield-author" placeholder="e.g. Student K. M." 
-                                   class="w-full px-4 py-2 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand-teal transition-colors text-sm"
+                                   class="w-full px-4 py-2 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand-blue transition-colors text-sm"
                                    onkeyup="updatePoster()">
                         </div>
                     </div>
 
                     <!-- Step 2: 5 Defensive Guidelines -->
                     <div class="space-y-4">
-                        <h3 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-                            <i class="fa-solid fa-shield text-brand-teal"></i> Write Your 5 Defensive Guidelines
+                        <h3 class="text-sm font-bold text-brand-blue flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield"></i> Write Your 5 Defensive Guidelines
                         </h3>
 
                         <!-- Rule 1: Location Control -->
                         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
                             <div class="flex justify-between items-center">
-                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">1</span>
+                                <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">1</span>
                                 <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: Device Location</span>
                             </div>
                             <input type="text" id="rule1" placeholder="e.g. Turn off precise GPS setting and share approximate area only." 
-                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                    onkeyup="updatePoster()">
                             <textarea id="rule1-why" placeholder="Explain the WHY: (e.g., This stops data brokers tracking my daily route to school.)" 
-                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                       onkeyup="updatePoster()"></textarea>
                         </div>
 
                         <!-- Rule 2: Active vs Passive Footprints -->
                         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
                             <div class="flex justify-between items-center">
-                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">2</span>
+                                <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">2</span>
                                 <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: Active Posting (Footprints)</span>
                             </div>
                             <input type="text" id="rule2" placeholder="e.g. Think twice before tagging photos with high school locations." 
-                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                    onkeyup="updatePoster()">
                             <textarea id="rule2-why" placeholder="Explain the WHY: (e.g., This keeps my active footprint tidy so stranger platforms cannot map my friends.)" 
-                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                       onkeyup="updatePoster()"></textarea>
                         </div>
 
                         <!-- Rule 3: Browser Cookies -->
                         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
                             <div class="flex justify-between items-center">
-                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">3</span>
+                                <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">3</span>
                                 <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: Cookies & trackers</span>
                             </div>
                             <input type="text" id="rule3" placeholder="e.g. Block third-party cookies in settings or reject optional trackers." 
-                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                    onkeyup="updatePoster()">
                             <textarea id="rule3-why" placeholder="Explain the WHY: (e.g., This breaks targeted advertising loops so ads won't stalk me on different sites.)" 
-                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                       onkeyup="updatePoster()"></textarea>
                         </div>
 
                         <!-- Rule 4: sneaky permissions -->
                         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
                             <div class="flex justify-between items-center">
-                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">4</span>
+                                <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">4</span>
                                 <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: App Permissions Audit</span>
                             </div>
                             <input type="text" id="rule4" placeholder="e.g. Check setting panels and turn off camera and contact access." 
-                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                    onkeyup="updatePoster()">
                             <textarea id="rule4-why" placeholder="Explain the WHY: (e.g., Stops basic games from selling my metadata and scraping contacts list.)" 
-                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                       onkeyup="updatePoster()"></textarea>
                         </div>
 
                         <!-- Rule 5: data brokers -->
                         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
                             <div class="flex justify-between items-center">
-                                <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">5</span>
+                                <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shrink-0">5</span>
                                 <span class="text-[10px] uppercase font-extrabold text-brand-teal tracking-wide">Category: Privacy Opt-Out (Brokers)</span>
                             </div>
                             <input type="text" id="rule5" placeholder="e.g. Opt-out of personalized ad networks in system menus." 
-                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                    onkeyup="updatePoster()">
                             <textarea id="rule5-why" placeholder="Explain the WHY: (e.g., This limits what data brokers can gather, making my profile less profitable to sell.)" 
-                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-teal focus:border-brand-teal outline-none"
+                                      class="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-1 focus:ring-brand-blue focus:border-brand-blue outline-none"
                                       onkeyup="updatePoster()"></textarea>
                         </div>
                     </div>
@@ -378,19 +378,19 @@
                 <!-- RIGHT COLUMN: Poster live preview (5 cols) -->
                 <div class="lg:col-span-5 space-y-6">
                     <div class="border-b border-slate-200 pb-3 no-print">
-                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-display text-brand-teal"></i> Live Poster Preview
+                        <h2 class="text-xl font-bold text-brand-blue flex items-center gap-2">
+                            <i class="fa-solid fa-display"></i> Live Poster Preview
                         </h2>
-                        <p class="text-xs text-slate-500">Live preview of your checklist artifact ready for class submission.</p>
+                        <p class="text-xs text-brand-teal font-semibold">Live preview of your checklist artifact ready for class submission.</p>
                     </div>
 
                     <!-- Digital Poster Box -->
-                    <div id="poster-element" class="print-card bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-4 border-brand-teal rounded-2xl p-6 shadow-md relative min-h-[550px] flex flex-col justify-between">
+                    <div id="poster-element" class="print-card bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-4 border-brand-blue rounded-2xl p-6 shadow-md relative min-h-[550px] flex flex-col justify-between">
                         <div>
                             <!-- Design Header banner -->
-                            <div class="text-center border-b-2 border-brand-teal pb-4">
-                                <span class="text-[10px] uppercase font-black tracking-widest text-brand-teal bg-teal-100 px-3 py-0.5 rounded-full mb-1.5 inline-block">Youth Privacy Shield</span>
-                                <h3 id="p-header-title" class="text-lg font-extrabold text-brand-teal uppercase tracking-tight leading-tight mt-1">
+                            <div class="text-center border-b-2 border-brand-blue pb-4">
+                                <span class="text-[10px] uppercase font-black tracking-widest text-brand-blue bg-blue-50 px-3 py-0.5 rounded-full mb-1.5 inline-block">Youth Privacy Shield</span>
+                                <h3 id="p-header-title" class="text-lg font-extrabold text-brand-blue uppercase tracking-tight leading-tight mt-1">
                                     Digital Privacy Checklist Guide
                                 </h3>
                                 <p id="p-header-author" class="text-[11px] text-slate-500 italic mt-0.5">Author Initials: [Pending]</p>
@@ -401,7 +401,7 @@
                                 <!-- Rule 1 Element -->
                                 <div class="space-y-1">
                                     <div class="flex items-start gap-2.5">
-                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">1</span>
+                                        <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">1</span>
                                         <p id="p-rule1" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting location control...</p>
                                     </div>
                                     <p id="p-why1" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
@@ -410,7 +410,7 @@
                                 <!-- Rule 2 Element -->
                                 <div class="space-y-1">
                                     <div class="flex items-start gap-2.5">
-                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">2</span>
+                                        <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">2</span>
                                         <p id="p-rule2" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting footprint check...</p>
                                     </div>
                                     <p id="p-why2" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
@@ -419,7 +419,7 @@
                                 <!-- Rule 3 Element -->
                                 <div class="space-y-1">
                                     <div class="flex items-start gap-2.5">
-                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">3</span>
+                                        <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">3</span>
                                         <p id="p-rule3" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting cookie block...</p>
                                     </div>
                                     <p id="p-why3" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
@@ -428,7 +428,7 @@
                                 <!-- Rule 4 Element -->
                                 <div class="space-y-1">
                                     <div class="flex items-start gap-2.5">
-                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">4</span>
+                                        <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">4</span>
                                         <p id="p-rule4" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting permissions block...</p>
                                     </div>
                                     <p id="p-why4" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
@@ -437,7 +437,7 @@
                                 <!-- Rule 5 Element -->
                                 <div class="space-y-1">
                                     <div class="flex items-start gap-2.5">
-                                        <span class="bg-brand-teal text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">5</span>
+                                        <span class="bg-brand-blue text-white text-xs font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">5</span>
                                         <p id="p-rule5" class="text-slate-700 text-xs font-semibold italic text-slate-400">Drafting ad broker opt-out...</p>
                                     </div>
                                     <p id="p-why5" class="text-[10px] text-slate-500 ml-7 leading-normal italic text-slate-400">Why: Describe how this limits trackers...</p>
@@ -446,7 +446,7 @@
                         </div>
 
                         <!-- Poster bottom metadata watermark -->
-                        <div class="mt-8 pt-4 border-t border-teal-200/50 flex justify-between items-center text-[10px] text-brand-teal/80 font-bold">
+                        <div class="mt-8 pt-4 border-t border-teal-200/50 flex justify-between items-center text-[10px] text-brand-blue/80 font-bold">
                             <span><i class="fa-solid fa-lock"></i> Reclaiming My Digital Footprint</span>
                             <span>Project Submission Card</span>
                         </div>
@@ -454,7 +454,7 @@
 
                     <!-- Actions Card and status metrics -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 no-print space-y-4">
-                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Submission Checks:</h3>
+                        <h3 class="text-xs font-bold text-brand-blue uppercase tracking-wider">Submission Checks:</h3>
                         <div class="space-y-2">
                             <div id="check-shield-title" class="flex items-center gap-2 text-xs text-slate-600">
                                 <i class="fa-solid fa-circle-xmark text-brand-red text-sm"></i>
@@ -483,7 +483,7 @@
                     <!-- References collapse block -->
                     <div class="no-print">
                         <details class="group bg-slate-100 border border-slate-200 rounded-lg p-4 cursor-pointer">
-                            <summary class="font-bold text-slate-700 text-xs list-none flex justify-between items-center select-none">
+                            <summary class="font-bold text-brand-blue text-xs list-none flex justify-between items-center select-none">
                                 <span>💡 Need Inspiration? See reference examples</span>
                                 <span class="transition-transform group-open:rotate-180"><i class="fa-solid fa-caret-down"></i></span>
                             </summary>
@@ -582,12 +582,12 @@
             document.getElementById('scanner-feedback').querySelector('h4').className = "font-bold text-emerald-600 mb-1 flex items-center gap-1.5";
             document.getElementById('scanner-feedback').querySelector('i').className = "fa-solid fa-circle-check";
             
-            // Enable button unlock
+            // Enable button unlock - Modified style state to match blue action layout
             const unlockBtn = document.getElementById('btn-tab-unlock');
             unlockBtn.disabled = false;
-            unlockBtn.classList.replace('bg-slate-300', 'bg-brand-teal');
+            unlockBtn.classList.replace('bg-slate-300', 'bg-brand-blue');
             unlockBtn.classList.replace('text-slate-500', 'text-white');
-            unlockBtn.classList.replace('cursor-not-allowed', 'hover:bg-emerald-800');
+            unlockBtn.classList.replace('cursor-not-allowed', 'hover:bg-sky-700');
             unlockBtn.classList.add('active:scale-95');
         } else {
             document.getElementById('feedback-text').innerText = traps[key].txtNode;
@@ -603,13 +603,13 @@
         });
         document.getElementById(tabId).classList.add('active');
 
-        // Toggle nav buttons focus
+        // Toggle nav buttons focus - Swapped active styles from brand-teal to brand-blue
         if (tabId === 'game-tab') {
-            document.getElementById('btn-game-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all bg-white text-brand-teal shadow-sm border border-slate-200";
-            document.getElementById('btn-builder-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all text-slate-600 hover:text-brand-teal";
+            document.getElementById('btn-game-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all bg-white text-brand-blue shadow-sm border border-slate-200";
+            document.getElementById('btn-builder-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all text-slate-600 hover:text-brand-blue";
         } else {
-            document.getElementById('btn-builder-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all bg-white text-brand-teal shadow-sm border border-slate-200";
-            document.getElementById('btn-game-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all text-slate-600 hover:text-brand-teal";
+            document.getElementById('btn-builder-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all bg-white text-brand-blue shadow-sm border border-slate-200";
+            document.getElementById('btn-game-tab').className = "flex-1 py-3 px-4 font-bold text-sm rounded-lg text-center transition-all text-slate-600 hover:text-brand-blue";
         }
     }
 
